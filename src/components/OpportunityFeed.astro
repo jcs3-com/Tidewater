@@ -1,0 +1,31 @@
+---
+// Homepage feed of open funding programs and open bids. Built from the same Airtable records as
+// /funding-directory and /bids; public/scripts/opp-feed.js drops cards whose deadline has passed
+// between rebuilds and hides the section if none remain.
+import {displayDate,daysLeftLabel} from '../lib/config';
+export type FeedItem={kind:string;title:string;org:string;place:string;due:string;href:string};
+interface Props {items:FeedItem[];updated:string}
+const {items,updated}=Astro.props;
+---
+<section class="section opp-feed" id="open-now" aria-labelledby="open-now-heading" data-opp-feed>
+  <div class="container">
+    <div class="opp-head">
+      <div><p class="eyebrow">Open now</p><h2 id="open-now-heading">Opportunities we are tracking</h2>
+      <p class="fine opp-meta">Tracking <span data-opp-count>{items.length}</span> open opportunities · Updated {updated}. Confirm details with the issuing agency or funder.</p></div>
+      <div class="opp-controls"><button type="button" class="opp-arrow" data-opp-prev aria-label="Previous opportunities" aria-controls="opp-track">←</button><button type="button" class="opp-arrow" data-opp-next aria-label="Next opportunities" aria-controls="opp-track">→</button></div>
+    </div>
+    <ul class="opp-track" id="opp-track" aria-label="Open opportunities">
+      {items.map(i=><li class="opp-card" data-opp-card data-due={i.due}>
+        <a href={i.href}>
+          <span class="opp-top"><span class="badge">{i.kind}</span><span class="opp-place">{i.place}</span></span>
+          <h3>{i.title}</h3>
+          <span class="opp-org">{i.org}</span>
+          <span class="opp-due"><span class="opp-due-label">Due</span> <strong>{i.due?displayDate(i.due):'No deadline posted'}</strong>{i.due&&<span class="days-left" data-days-left data-date={i.due} data-status="Open">{daysLeftLabel(i.due,'Open')}</span>}</span>
+        </a>
+      </li>)}
+    </ul>
+    <div class="opp-links"><a class="link-arrow" href="/funding-directory">All funding programs <span aria-hidden="true">↗</span></a><a class="link-arrow" href="/bids">All open bids <span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>
+<script src="/scripts/days-left.js" defer></script>
+<script src="/scripts/opp-feed.js" defer></script>
