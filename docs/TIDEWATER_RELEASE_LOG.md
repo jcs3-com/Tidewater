@@ -1,5 +1,16 @@
 # Tidewater release log
 
+## Homepage: live opportunity feed and broader subheadline — 2026-12-14
+
+**Pending verification.** Owner approved (2026-12-14): H1 tagline unchanged; new subheadline covering funding and government contracts; "Open now" feed of open funding programs and open bids; four-step process (Opportunity → Proposal → Award → Implementation) for grants and bids; illustrative projects, resources block and Bid Desk teaser removed from the homepage (still on `/projects`, `/resources`, `/bids`).
+
+- `src/components/OpportunityFeed.astro` + `public/scripts/opp-feed.js`: swipeable row, previous/next buttons on wider screens, cards drop in the browser once their deadline passes, section hides if none remain. Built from `getFundingOpportunities()` and `getOpenRfps()`; no new data source.
+- `FundingCard` gets an `id` (`program-<slug>`) so feed cards link to the matching `/funding-directory` entry.
+- `/bids`: the count line no longer conflicts with the listing count ("N open bids, plus M recently closed or awarded. Updated <date>.").
+- Homepage title and description updated to match the subheadline; hero disclosure now also says contract awards are never guaranteed.
+
+Checks: `npm run check` (0 errors); `DEMO_SEED=0` build (76 pages); Playwright 32/32 locally; feed checked separately with sample data (axe light/dark clean, no horizontal scroll at 360px, expired card dropped and count updated).
+
 ## DC Business Checklist; street address and "LLC" removed — 2026-11-21
 
 **Live in production, verified 2026-11-21 by Claude.** [PR #42](https://github.com/jcs3-com/Tidewater/pull/42) squash-merged as `c6435a7`; live `/release.json` and the homepage `tidewater-commit` both report `c6435a7…`.
