@@ -2,7 +2,7 @@ import {scoreReadiness} from '../../public/scripts/score.js';
 import {bidDeskTiers,tierForContractValue} from '../../public/scripts/pricing.js';
 
 const MAX_BODY = 16000;
-async function verifyTurnstile(fields,env) {
+export async function verifyTurnstile(fields,env) {
   if(!env.TURNSTILE_SECRET) return true; // Opt-in protection; strongly recommended in production.
   const token=clean(fields['cf-turnstile-response'],4096);
   if(!token) return false;
@@ -33,7 +33,7 @@ const urlCount = t => (String(t || '').match(/https?:\/\/|www\.[a-z0-9-]+\./gi) 
 const MAX_LINKS = 2;
 // Browsers always send Origin on fetch/form POSTs. A POST with neither Origin nor a same-origin Referer is a
 // scripted submission; reject it so server-to-server bots cannot bypass the CORS origin check.
-function sameOriginRequest(req, env) {
+export function sameOriginRequest(req, env) {
   const allowed = env.ALLOWED_ORIGIN || 'http://localhost:4321';
   const origin = req.headers.get('Origin');
   if (origin) return origin === allowed;

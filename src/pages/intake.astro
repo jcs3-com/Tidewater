@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-// Client document drop. The upload itself runs on Google Forms (file-upload questions require a Google sign-in,
-// and Google blocks its sign-in inside iframes), so the form opens in a new tab rather than embedding.
-const formUrl='https://docs.google.com/forms/d/e/1FAIpQLSccQXMeNzIDdrtiJI3Ol9496EBQMqFKdVxnpQXycZL4UdUZBw/viewform';
+// Client document drop. Uploads go through /api/intake to Tidewater's Google Drive (worker/src/intake.js).
+const turnstileKey=import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 ---
 <Base title="Secure Document Drop | Tidewater" description="Send receipts, records and supporting files for your Tidewater grant or bid project." noindex>
 <section class="section"><div class="container grid-2 intake">
@@ -10,12 +9,6 @@ const formUrl='https://docs.google.com/forms/d/e/1FAIpQLSccQXMeNzIDdrtiJI3Ol9496
   <p class="eyebrow">Clients / Document drop</p>
   <h1>Secure document drop</h1>
   <p class="lead">Send receipts, records and supporting files for your grant or bid project directly to Tidewater.</p>
-  <p><a class="button" href={formUrl} target="_blank" rel="noopener noreferrer">Open the document drop <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
-  <p class="fine">Uploads run through Google Forms over an encrypted connection and are stored in Tidewater's Google Workspace. Google asks you to sign in before you can attach files; any Google account works, including one set up with your work email.</p>
-  <h2>Can't use Google?</h2>
-  <p>Email the files to <a href="mailto:hello@tidewaterbid.com">hello@tidewaterbid.com</a> or your project address and we will file them for you.</p>
- </div>
- <div class="panel">
   <h2>What to send</h2>
   <ul>
    <li>Receipts and invoices for project spending</li>
@@ -30,6 +23,26 @@ const formUrl='https://docs.google.com/forms/d/e/1FAIpQLSccQXMeNzIDdrtiJI3Ol9496
    <li>Not sure whether something is needed? Send it; we sort everything on our side.</li>
   </ul>
  </div>
+ <div class="panel">
+  <form class="form-body" data-intake-form aria-label="Upload documents to Tidewater">
+   <h2>Upload files</h2>
+   <div class="sr-only" aria-hidden="true"><label>Leave this field blank<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+   <div class="form-grid">
+    <div class="field"><label for="intake-name">Your name</label><input id="intake-name" name="name" autocomplete="name" required maxlength="120" /></div>
+    <div class="field"><label for="intake-org">Organization</label><input id="intake-org" name="organization" autocomplete="organization" required maxlength="160" /></div>
+    <div class="field full"><label for="intake-email">Email</label><input id="intake-email" type="email" name="email" autocomplete="email" required maxlength="254" /></div>
+    <div class="field full"><label for="intake-project">Project or grant (optional)</label><input id="intake-project" name="project" maxlength="160" /></div>
+    <div class="field full"><label for="intake-note">Note (optional)</label><textarea id="intake-note" name="note" maxlength="2000" placeholder="Anything we should know about these files."></textarea></div>
+    <div class="field full"><label for="intake-files">Files</label><input id="intake-files" type="file" name="files" multiple required accept=".pdf,.jpg,.jpeg,.png,.heic,.heif,.webp,.gif,.tif,.tiff,.doc,.docx,.xls,.xlsx,.csv,.txt,.rtf" aria-describedby="intake-files-help" /><p class="fine dim" id="intake-files-help">Up to 20 files, 20 MB each. PDF, photos, Word, Excel, CSV or text.</p><ul class="intake-list" data-file-list></ul></div>
+   </div>
+   {turnstileKey && <div class="cf-turnstile" data-sitekey={turnstileKey} data-theme="auto"></div>}
+   <button type="submit" class="button">Upload securely</button>
+   <div class="form-feedback" role="status" aria-live="polite"></div>
+   <p class="fine dim">Files are sent over an encrypted connection and stored in Tidewater's Google Workspace. Trouble uploading? Email them to <a href="mailto:hello@tidewaterbid.com">hello@tidewaterbid.com</a>.</p>
+  </form>
+ </div>
 </div></section>
-<style>.intake h2{font-size:clamp(1.5rem,2.2vw,1.9rem);margin:1.75rem 0 .75rem}.intake .panel h2:first-child{margin-top:0}</style>
+{turnstileKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script src="/scripts/intake.js" defer></script>
+<style>.intake h2{font-size:clamp(1.5rem,2.2vw,1.9rem);margin:1.75rem 0 .75rem}.intake .panel h2:first-child{margin-top:0}.intake .form-body{display:grid;gap:1.25rem}.intake input[type=file]{min-height:auto;padding:.8rem}.intake-list{margin:.25rem 0 0;padding-left:1.1rem;font-size:.85rem;word-break:break-word}.intake-list:empty{display:none}</style>
 </Base>
