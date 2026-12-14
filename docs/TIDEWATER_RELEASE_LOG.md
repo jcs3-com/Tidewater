@@ -1,5 +1,19 @@
 # Tidewater release log
 
+## Client document drop at `/intake` — 2026-12-14
+
+**Live in production, verified 2026-12-14 by Claude.** [PR #46](https://github.com/jcs3-com/Tidewater/pull/46) squash-merged as `b43208e`; live `/release.json` reports `b43208e…`. `/intake` serves; `/upload` 301s to `/intake`.
+
+Owner request (2026-12-14): a secure document drop for clients using the Tidewater Google Form.
+
+- `/intake` (noindex, not in sitemap): button opens the Google Form in a new tab (file-upload questions require Google sign-in, which Google blocks inside iframes); email fallback to hello@tidewaterbid.com; upload guidance (file naming; no passwords, SSNs or full account numbers).
+- Linked from footer small print ("Client Document Drop") and `/contact`. Added to all e2e route lists.
+- Pending Verification: the form's "Restrict to users in Tidewater and trusted organizations" setting must be off for outside clients to upload.
+
+Checks: `npm run check` (0 errors); `DEMO_SEED=0` build (77 pages); Playwright 32/32 incl. axe light/dark; Cloudflare Pages check passed.
+
+Rollback: `git revert b43208e` on `main` and merge.
+
 ## Homepage: live opportunity feed and broader subheadline — 2026-12-14
 
 **Live in production, verified 2026-12-14 by Claude.** [PR #44](https://github.com/jcs3-com/Tidewater/pull/44) squash-merged as `1a48256`; live `/release.json` and the homepage `tidewater-commit` both report `1a48256…`. Production feed shows 8 items (2 bids, 6 funding programs); `/bids` reads "2 open bids, plus 1 recently closed or awarded"; `/`, `/bids`, `/funding-directory`, `/projects`, `/resources` 200.
