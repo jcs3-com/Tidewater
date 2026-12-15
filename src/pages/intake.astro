@@ -5,31 +5,15 @@ import Base from '../layouts/Base.astro';
 const formUrl='https://docs.google.com/forms/d/e/1FAIpQLSccQXMeNzIDdrtiJI3Ol9496EBQMqFKdVxnpQXycZL4UdUZBw/viewform';
 ---
 <Base title="Secure Document Drop | Tidewater" description="Send receipts, records and supporting files for your Tidewater grant or bid project." noindex>
-<section class="section"><div class="container grid-2 intake">
- <div>
+<section class="section"><div class="container intake">
   <p class="eyebrow">Clients / Document drop</p>
   <h1>Secure document drop</h1>
   <p class="lead">Send receipts, records and supporting files for your grant or bid project directly to Tidewater.</p>
+  <p><strong>Already a client?</strong> Use the private upload folder link in your Tidewater welcome email. This page is for one-off documents and anyone not yet set up.</p>
   <p><a class="button" href={formUrl} target="_blank" rel="noopener noreferrer">Open the document drop <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
   <p class="fine">Uploads run through Google Forms over an encrypted connection and are stored in Tidewater's Google Workspace. Google asks you to sign in before you can attach files; any Google account works, including one set up with your work email.</p>
   <h2>Can't use Google?</h2>
-  <p>Email the files to <a href="mailto:hello@tidewaterbid.com">hello@tidewaterbid.com</a> or your project address and we will file them for you.</p>
- </div>
- <div class="panel">
-  <h2>What to send</h2>
-  <ul>
-   <li>Receipts and invoices for project spending</li>
-   <li>Photos of purchases, deliveries or work in progress</li>
-   <li>Signed forms, award letters and agreements</li>
-   <li>Screenshots of portal submissions or confirmations</li>
-  </ul>
-  <h2>Before you upload</h2>
-  <ul>
-   <li>Name each file with the date and what it shows, for example <em>2026-12-14 produce invoice</em>.</li>
-   <li>Don't upload passwords, Social Security numbers or full bank account numbers. Black out account numbers on statements.</li>
-   <li>Not sure whether something is needed? Send it; we sort everything on our side.</li>
-  </ul>
- </div>
+  <p><a href="mailto:intake@tidewaterbid.com">Contact us for a project-specific email address</a>.</p>
 </div></section>
-<style>.intake h2{font-size:clamp(1.5rem,2.2vw,1.9rem);margin:1.75rem 0 .75rem}.intake .panel h2:first-child{margin-top:0}</style>
+<style>.intake{max-width:46rem}.intake h2{font-size:clamp(1.5rem,2.2vw,1.9rem);margin:1.75rem 0 .75rem}</style>
 </Base>
